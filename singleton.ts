@@ -1,30 +1,31 @@
+interface Equipo {
+    nombre: string
+    tipo: string
+    estado: string
+}
+
 class Inventario {
     private static instancia: Inventario
-    private equipo: string[] = []
-
-    // equipo[] va a tener: ...
-    // nombre: string
-    // tipo: string
-    // estado: string
+    private equipos: Equipo[] = []
 
     constructor() {}
 
     public static obtenerInstancia(): Inventario {
-        if (!this.instancia) {
+        if (!Inventario.instancia) {
             this.instancia = new Inventario()
         }
-        return this.instancia
+        return Inventario.instancia
     }
 
-    agregarEquipo(nuevoEquipo: string): void {
-       this.equipo.push(nuevoEquipo)
+    agregarEquipo(nuevoEquipo: Equipo): void {
+       this.equipos.push(nuevoEquipo)
     }
 
-    listarEquipos(): string[] {
-        return this.equipo
+    listarEquipos(): Equipo[] {
+        return this.equipos
     }
 }
 
 const inventario = new Inventario()
-inventario.agregarEquipo("Notebook HP, Portátil, Disponible")
+inventario.agregarEquipo({nombre: "Notebook", tipo: "Portátil", estado: "Disponible"})
 console.log(inventario.listarEquipos())
